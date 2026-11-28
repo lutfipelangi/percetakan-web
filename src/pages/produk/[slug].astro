@@ -1,0 +1,354 @@
+---
+import { products } from "../../data/products.js";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const pageTitle = `${product.name} | Percetakan.biz.id`;
+const pageDescription = product.description;
+const whatsappNumber = ""; // Isi dengan nomor WhatsApp admin, contoh: 6281234567890
+const whatsappMessage = `Halo, saya ingin konsultasi tentang ${product.name}. Mohon informasi pilihan spesifikasi dan estimasi harganya.`;
+const whatsappUrl = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
+  : `/#kontak`;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#142B55" />
+    <link rel="canonical" href={`https://percetakan.biz.id/produk/${product.slug}/`} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Percetakan.biz.id - Beranda">
+          <span class="brand-symbol">P</span>
+          <span class="brand-name">Percetakan<span>.biz.id</span></span>
+        </a>
+        <nav class="top-nav">
+          <a href="/#produk">Katalog</a>
+          <a href="/#layanan">Layanan</a>
+          <a href="/#kontak" class="nav-contact">Hubungi Kami <span>→</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="breadcrumb-wrap">
+      <div class="container breadcrumb">
+        <a href="/">Beranda</a><span>/</span>
+        <a href="/#produk">Produk</a><span>/</span>
+        <strong>{product.name}</strong>
+      </div>
+    </div>
+
+    <main>
+      <section class="product-hero">
+        <div class="container hero-grid">
+          <div class="visual-column">
+            <div class="main-image">
+              <img src={product.image} alt={`Contoh kategori ${product.category} - ${product.name}`} />
+              <span class="image-label">KATALOG PRODUK</span>
+            </div>
+            <div class="visual-benefits">
+              <div class="visual-benefit">
+                <span class="benefit-icon">✦</span>
+                <span><strong>Desain fleksibel</strong><small>Menyesuaikan kebutuhan</small></span>
+              </div>
+              <div class="visual-benefit">
+                <span class="benefit-icon">▣</span>
+                <span><strong>Pilihan spesifikasi</strong><small>Bisa dikonsultasikan</small></span>
+              </div>
+              <div class="visual-benefit">
+                <span class="benefit-icon">✓</span>
+                <span><strong>Pesanan custom</strong><small>Diskusikan detailnya</small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-panel">
+            <div class="product-meta">
+              <span class="category-pill"><i></i>{product.category.toUpperCase()}</span>
+              <span class="meta-note">Produk dapat disesuaikan</span>
+            </div>
+
+            <h1>{product.name}</h1>
+            <p class="subtitle">{product.description}</p>
+
+            <div class="price-panel">
+              <div class="price-top">
+                <span class="price-label">KONSULTASI HARGA</span>
+                <span class="custom-label">Pesanan custom</span>
+              </div>
+              <strong>{product.priceLabel}</strong>
+              <small>Harga menyesuaikan spesifikasi dan jumlah pesanan.</small>
+            </div>
+
+            <div class="spec-panel">
+              <h2><span class="check-mark">✓</span> Pilihan spesifikasi produk</h2>
+              <p>{product.specifications}</p>
+              <ul>
+                <li>Ukuran dan model dapat dibicarakan</li>
+                <li>Pilihan bahan disesuaikan dengan kebutuhan</li>
+                <li>Jumlah pemesanan dikonsultasikan terlebih dahulu</li>
+              </ul>
+            </div>
+
+            <div class="action-area">
+              <a class="whatsapp-cta" href={whatsappUrl}>
+                <span class="wa-icon">◉</span>
+                <span>{whatsappNumber ? "Pesan via WhatsApp" : "Konsultasikan Pesanan"}</span>
+                <b>→</b>
+              </a>
+              <div class="secondary-actions">
+                <a href="/#kontak" class="secondary-button"><span>⌖</span> Informasi Kontak</a>
+                <button type="button" class="secondary-button share-button" id="shareProduct"><span>↗</span> Bagikan</button>
+              </div>
+              <p class="helper-text">Sampaikan ukuran, bahan, desain, dan jumlah yang dibutuhkan agar kami dapat membantu menghitung estimasi harga.</p>
+            </div>
+
+            <div class="service-strip">
+              <span class="service-dot"></span>
+              <span><strong>Butuh bantuan memilih?</strong> Diskusikan kebutuhan produk dengan admin kami.</span>
+              <a href="/#kontak" aria-label="Hubungi kami">›</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="information-section">
+        <div class="container">
+          <div class="tabs">
+            <a class="tab active" href="#deskripsi">▤ Deskripsi Produk</a>
+            <a class="tab" href="#harga">◈ Informasi Harga</a>
+            <a class="tab" href="#konsultasi">⌕ Konsultasi</a>
+          </div>
+
+          <div class="information-grid">
+            <article class="info-main" id="deskripsi">
+              <span class="section-kicker">TENTANG PRODUK</span>
+              <h2>{product.name}</h2>
+              <p>{product.description}</p>
+              <p>{product.specifications}</p>
+              <p>Setiap pesanan dapat dibicarakan terlebih dahulu agar pilihan ukuran, bahan, desain, dan jumlah sesuai dengan kebutuhan penggunaan.</p>
+            </article>
+
+            <aside class="info-side" id="harga">
+              <div class="side-card">
+                <span class="side-icon">Rp</span>
+                <h3>Estimasi harga</h3>
+                <p>Harga diberikan setelah spesifikasi dan jumlah pesanan diketahui.</p>
+              </div>
+              <div class="side-card" id="konsultasi">
+                <span class="side-icon">✦</span>
+                <h3>Konsultasi sebelum pesan</h3>
+                <p>Tanyakan bahan, ukuran, opsi finishing, dan kebutuhan desain sebelum menentukan pesanan.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="bottom-cta">
+            <div>
+              <span class="section-kicker">PUNYA KEBUTUHAN KHUSUS?</span>
+              <h2>Mari diskusikan produk yang Anda butuhkan.</h2>
+              <p>Kami bantu membahas pilihan spesifikasi dan estimasi pesanan.</p>
+            </div>
+            <a href={whatsappUrl} class="bottom-button">Konsultasi Sekarang <span>→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a href="/" class="brand">
+          <span class="brand-symbol">P</span>
+          <span class="brand-name">Percetakan<span>.biz.id</span></span>
+        </a>
+        <p>Solusi kebutuhan percetakan Anda.</p>
+        <small>© {new Date().getFullYear()} Percetakan.biz.id</small>
+      </div>
+    </footer>
+
+    <div class="mobile-quick-action">
+      <a href={whatsappUrl}>Konsultasi Produk <span>→</span></a>
+    </div>
+  </body>
+</html>
+
+<script>
+  const shareButton = document.querySelector("#shareProduct");
+  shareButton?.addEventListener("click", async () => {
+    const shareData = {
+      title: document.title,
+      text: document.querySelector("h1")?.textContent ?? "Produk Percetakan.biz.id",
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareData.url);
+        shareButton.textContent = "✓ Tautan disalin";
+      } else {
+        window.prompt("Salin tautan produk ini:", shareData.url);
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        window.prompt("Salin tautan produk ini:", shareData.url);
+      }
+    }
+  });
+</script>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) {
+    margin: 0;
+    color: #172b4d;
+    background: #fff;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  }
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(button) { font: inherit; }
+  .container { width: min(1440px, calc(100% - 56px)); margin: auto; }
+  .site-header { position: sticky; top: 0; z-index: 20; background: #ffffffed; border-bottom: 1px solid #e9edf4; backdrop-filter: blur(14px); }
+  .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; }
+  .brand-symbol { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: #142b55; color: #fff; font-size: 19px; font-weight: 850; }
+  .brand-name { color: #142b55; font-size: 19px; font-weight: 850; letter-spacing: -.5px; }
+  .brand-name span { color: #f97316; }
+  .top-nav { display: flex; align-items: center; gap: 34px; color: #52627c; font-size: 13px; font-weight: 700; }
+  .top-nav a:hover { color: #f97316; }
+  .nav-contact { padding: 11px 17px; border-radius: 9px; background: #142b55; color: #fff !important; }
+  .nav-contact span { margin-left: 8px; color: #ffad70; }
+  .breadcrumb-wrap { border-bottom: 1px solid #edf0f5; background: #fff; }
+  .breadcrumb { min-height: 45px; display: flex; align-items: center; gap: 10px; color: #9aa4b5; font-size: 11px; }
+  .breadcrumb a { color: #62728b; }
+  .breadcrumb strong { color: #244777; font-weight: 800; }
+  .product-hero { padding: 34px 0 42px; background: linear-gradient(115deg, #edf4ff 0%, #f8fbff 48%, #fff3e8 100%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); gap: 30px; align-items: stretch; }
+  .visual-column { min-width: 0; }
+  .main-image { position: relative; overflow: hidden; border: 1px solid #dce6f4; border-radius: 19px; background: #e8eef8; box-shadow: 0 12px 34px #142b5514; }
+  .main-image img { display: block; width: 100%; aspect-ratio: 1.18 / 1; object-fit: cover; }
+  .image-label { position: absolute; top: 17px; left: 17px; padding: 8px 12px; border: 1px solid #fff; border-radius: 7px; background: #ffffffed; color: #e96b17; font-size: 10px; font-weight: 850; letter-spacing: .6px; }
+  .visual-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .visual-benefit { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 12px; border: 1px solid #e5ebf4; border-radius: 11px; background: #ffffffed; }
+  .benefit-icon { display: grid; place-items: center; flex: 0 0 31px; height: 31px; border-radius: 9px; background: #edf4ff; color: #3268b8; font-size: 15px; }
+  .visual-benefit strong, .visual-benefit small { display: block; }
+  .visual-benefit strong { color: #344967; font-size: 10px; }
+  .visual-benefit small { margin-top: 3px; color: #929daf; font-size: 9px; line-height: 1.35; }
+  .detail-panel { padding: 29px 30px 24px; border: 1px solid #e5ebf4; border-top: 3px solid #f97316; border-radius: 2px 2px 16px 16px; background: #ffffffed; box-shadow: 0 12px 35px #142b550b; }
+  .product-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .category-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #f4c5a7; border-radius: 30px; background: #fff5ed; color: #b64d16; font-size: 9px; font-weight: 850; letter-spacing: .3px; }
+  .category-pill i { width: 7px; height: 7px; border-radius: 50%; background: #f97316; }
+  .meta-note { color: #8491a5; font-size: 10px; font-weight: 700; }
+  h1 { margin: 18px 0 9px; color: #142b55; font-size: clamp(30px, 3vw, 43px); line-height: 1.14; letter-spacing: -1.8px; }
+  .subtitle { margin: 0; color: #566780; font-size: 13px; line-height: 1.8; }
+  .price-panel { margin-top: 22px; padding: 16px 18px; border: 1px solid #ffd3b5; border-radius: 12px; background: linear-gradient(110deg, #fff4e9, #fffaf5); }
+  .price-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .price-label { color: #b85b24; font-size: 9px; font-weight: 900; letter-spacing: .8px; }
+  .custom-label { padding: 5px 8px; border: 1px solid #ffd6bd; border-radius: 20px; background: #fff; color: #c65e20; font-size: 9px; font-weight: 800; }
+  .price-panel > strong { display: block; margin-top: 7px; color: #a94713; font-size: 19px; }
+  .price-panel > small { display: block; margin-top: 5px; color: #a77b62; font-size: 10px; }
+  .spec-panel { margin-top: 18px; padding: 17px 18px; border: 1px solid #d6e5fb; border-radius: 12px; background: #f1f7ff; }
+  .spec-panel h2 { margin: 0 0 9px; color: #244777; font-size: 12px; font-weight: 850; }
+  .check-mark { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 5px; border-radius: 50%; background: #20ad67; color: white; font-size: 10px; }
+  .spec-panel p { margin: 0 0 10px; color: #52647e; font-size: 11px; line-height: 1.7; }
+  .spec-panel ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+  .spec-panel li { position: relative; padding-left: 19px; color: #52647e; font-size: 10px; line-height: 1.5; }
+  .spec-panel li::before { content: "✓"; position: absolute; left: 0; color: #18a45e; font-weight: 900; }
+  .action-area { margin-top: 18px; padding-top: 17px; border-top: 1px solid #edf0f5; }
+  .whatsapp-cta { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 48px; padding: 12px 17px; border-radius: 11px; background: #17b65d; color: #fff; box-shadow: 0 7px 16px #17b65d2b; font-size: 13px; font-weight: 850; transition: background .2s, transform .2s; }
+  .whatsapp-cta:hover { transform: translateY(-2px); background: #0e9f50; }
+  .wa-icon { font-size: 17px; }
+  .whatsapp-cta b { margin-left: auto; font-size: 18px; }
+  .secondary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
+  .secondary-button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 12px; border: 1px solid #d7e0ed; border-radius: 9px; background: #fff; color: #31588d; font-size: 10px; font-weight: 800; cursor: pointer; }
+  .secondary-button span { font-size: 14px; }
+  .share-button { color: #d65c1b; border-color: #f3c8ae; }
+  .helper-text { margin: 10px 0 0; color: #8b97a9; font-size: 9px; line-height: 1.6; }
+  .service-strip { display: flex; align-items: center; gap: 9px; margin-top: 15px; padding: 11px 13px; border: 1px solid #dce8fc; border-radius: 10px; background: #f7faff; color: #62738d; font-size: 9px; line-height: 1.5; }
+  .service-strip strong { color: #284a79; }
+  .service-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #f97316; box-shadow: 0 0 0 4px #ffeadc; }
+  .service-strip a { margin-left: auto; color: #31588d; font-size: 20px; }
+  .information-section { padding: 0 0 70px; background: #fff; }
+  .tabs { display: flex; gap: 26px; min-height: 52px; border-bottom: 1px solid #e7ecf3; }
+  .tab { display: flex; align-items: center; padding: 0 10px; border-bottom: 2px solid transparent; color: #65758e; font-size: 11px; font-weight: 800; }
+  .tab.active { border-color: #f97316; color: #31588d; }
+  .information-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr); gap: 35px; padding: 35px 0 45px; }
+  .section-kicker { color: #f97316; font-size: 9px; font-weight: 900; letter-spacing: 1.2px; }
+  .info-main h2 { margin: 9px 0 14px; color: #142b55; font-size: 25px; letter-spacing: -.7px; }
+  .info-main p { max-width: 760px; color: #64738b; font-size: 12px; line-height: 1.9; }
+  .info-side { display: grid; gap: 12px; align-content: start; }
+  .side-card { padding: 18px; border: 1px solid #e7ecf3; border-radius: 12px; background: #fbfcfe; }
+  .side-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #fff0e5; color: #e96b17; font-size: 12px; font-weight: 900; }
+  .side-card h3 { margin: 11px 0 5px; color: #28436c; font-size: 12px; }
+  .side-card p { margin: 0; color: #7b899e; font-size: 10px; line-height: 1.7; }
+  .bottom-cta { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 28px 32px; border-radius: 17px; background: #142b55; color: #fff; }
+  .bottom-cta .section-kicker { color: #ffad70; }
+  .bottom-cta h2 { margin: 8px 0; font-size: 20px; }
+  .bottom-cta p { margin: 0; color: #c3cee0; font-size: 11px; }
+  .bottom-button { display: inline-flex; align-items: center; gap: 25px; flex: 0 0 auto; padding: 13px 17px; border-radius: 9px; background: #f97316; color: #fff; font-size: 11px; font-weight: 850; }
+  .bottom-button span { font-size: 16px; }
+  .footer { padding: 25px 0; border-top: 1px solid #edf0f5; }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .footer-inner p, .footer-inner small { color: #8793a6; font-size: 10px; }
+  .mobile-quick-action { display: none; }
+  @media (max-width: 900px) {
+    .container { width: min(100% - 36px, 720px); }
+    .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+    .main-image img { aspect-ratio: 1.35 / 1; }
+    .detail-panel { padding: 25px; }
+    .information-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .container { width: calc(100% - 28px); }
+    .header-inner { min-height: 64px; }
+    .brand-symbol { width: 34px; height: 34px; }
+    .brand-name { font-size: 16px; }
+    .top-nav { gap: 12px; font-size: 10px; }
+    .top-nav a:not(.nav-contact) { display: none; }
+    .nav-contact { padding: 9px 11px; }
+    .breadcrumb { min-height: 40px; font-size: 9px; }
+    .product-hero { padding: 18px 0 28px; }
+    .main-image { border-radius: 14px; }
+    .main-image img { aspect-ratio: 1.12 / 1; }
+    .visual-benefits { gap: 6px; }
+    .visual-benefit { padding: 8px 6px; gap: 6px; border-radius: 8px; }
+    .benefit-icon { flex-basis: 25px; height: 25px; font-size: 12px; }
+    .visual-benefit strong { font-size: 8px; }
+    .visual-benefit small { font-size: 7px; }
+    .detail-panel { padding: 20px 16px; border-radius: 2px 2px 13px 13px; }
+    h1 { margin-top: 14px; font-size: 30px; letter-spacing: -1px; }
+    .subtitle { font-size: 12px; }
+    .price-panel { padding: 14px; }
+    .price-panel > strong { font-size: 17px; }
+    .spec-panel { padding: 14px; }
+    .tabs { gap: 8px; overflow-x: auto; }
+    .tab { flex: 0 0 auto; padding: 0 8px; font-size: 9px; }
+    .information-grid { padding: 27px 0 30px; }
+    .info-main h2 { font-size: 22px; }
+    .bottom-cta { align-items: flex-start; flex-direction: column; padding: 23px; }
+    .bottom-cta h2 { font-size: 18px; }
+    .footer-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+    .mobile-quick-action { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #e5eaf2; background: #ffffffed; backdrop-filter: blur(12px); }
+    .mobile-quick-action a { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 44px; border-radius: 9px; background: #17b65d; color: white; font-size: 12px; font-weight: 850; }
+    .information-section { padding-bottom: 85px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    .whatsapp-cta { transition: none; }
+  }
+</style>

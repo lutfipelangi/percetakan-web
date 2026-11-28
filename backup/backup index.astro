@@ -1,0 +1,1147 @@
+---
+import "../styles/global.css";
+
+const categories = [
+  "Semua",
+  "Percetakan",
+  "Undangan",
+  "Souvenir",
+  "Packaging",
+  "Merchandise",
+];
+
+const productGroups = [
+  {
+    category: "Percetakan",
+    names: [
+      "Cetak Kartu Nama",
+      "Cetak Kalender Dinding",
+      "Cetak Kalender Meja",
+      "Cetak Brosur",
+      "Cetak Flyer",
+      "Cetak Poster",
+      "Cetak Nota dan Kwitansi",
+      "Cetak Kop Surat",
+      "Cetak Amplop",
+      "Cetak Buku dan Majalah",
+    ],
+  },
+  {
+    category: "Undangan",
+    names: [
+      "Undangan Pernikahan",
+      "Undangan Hardcover",
+      "Undangan Softcover",
+      "Undangan Khitan",
+      "Undangan Aqiqah",
+      "Undangan Tahlil",
+      "Undangan Ulang Tahun",
+      "Undangan Digital",
+    ],
+  },
+  {
+    category: "Souvenir",
+    names: [
+      "Mug Custom",
+      "Tumbler Custom",
+      "Gantungan Kunci Custom",
+      "Pin Custom",
+      "Pouch Souvenir",
+      "Goodie Bag",
+      "Plakat Custom",
+      "Souvenir Pernikahan",
+    ],
+  },
+  {
+    category: "Packaging",
+    names: [
+      "Paper Bag Custom",
+      "Box Makanan",
+      "Box Hampers",
+      "Dus Kemasan Produk",
+      "Kemasan Produk Custom",
+      "Sleeve Packaging",
+      "Label Kemasan",
+      "Stiker Segel Kemasan",
+    ],
+  },
+  {
+    category: "Merchandise",
+    names: [
+      "Kaos Custom",
+      "Polo Shirt Custom",
+      "Topi Custom",
+      "Lanyard Custom",
+      "ID Card Custom",
+      "Payung Custom",
+      "Mousepad Custom",
+      "Tas Promosi",
+    ],
+  },
+];
+
+const products = productGroups.flatMap((group) =>
+  group.names.map((name, index) => ({
+    name,
+    category: group.category,
+    image: `/images/products/${group.category.toLowerCase()}.webp`,
+  })),
+);
+---
+
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Percetakan online untuk kebutuhan undangan, souvenir, packaging, merchandise dan berbagai produk percetakan."
+    />
+    <meta name="theme-color" content="#142B55" />
+    <title>Percetakan.biz.id | Solusi Kebutuhan Percetakan</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <a href="/" class="brand">
+          <span class="brand-mark">P</span>
+          <span>
+            Percetakan<span class="brand-dot">.biz.id</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav">
+          <a href="#home">Beranda</a>
+          <a href="#produk">Produk</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="social-link" href="#" aria-label="Instagram">
+            Instagram
+          </a>
+          <a
+            class="whatsapp"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp CS
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">SOLUSI KEBUTUHAN PERCETAKAN</span>
+            <h1>
+              Ide Kreatif,
+              <br />
+              <span>Hasil Cetak</span> Berkualitas.
+            </h1>
+            <p>
+              Berbagai kebutuhan percetakan, undangan, souvenir, packaging dan
+              merchandise dalam satu tempat.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#produk" class="btn-primary">
+                Jelajahi Produk <span>→</span>
+              </a>
+              <a href="#kontak" class="btn-secondary">
+                Hubungi Kami
+              </a>
+            </div>
+
+            <div class="hero-note">
+              <span class="note-dot"></span>
+              Konsultasikan kebutuhan cetak Anda bersama kami.
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-art">
+              <div class="art-circle"></div>
+              <div class="paper paper-one">PRINT</div>
+              <div class="paper paper-two">IDEA</div>
+              <div class="art-center">
+                <span>✦</span>
+                <strong>
+                  CREATIVE
+                  <br />
+                  PRINTING
+                </strong>
+                <small>MAKE IT REAL</small>
+              </div>
+              <div class="art-caption">YOUR IDEA, OUR PRINT</div>
+            </div>
+            <div class="floating-tag">✦ Creative & Printing</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-section">
+        <div class="container search-box">
+          <div>
+            <strong>Cari kebutuhan cetak Anda</strong>
+            <small>Temukan produk yang sesuai dengan kebutuhan.</small>
+          </div>
+          <input
+            id="productSearch"
+            type="search"
+            placeholder="Cari undangan, kalender, souvenir..."
+          />
+          <a href="#produk" class="search-button">
+            Cari Produk
+          </a>
+        </div>
+      </section>
+
+      <section class="benefits" id="layanan">
+        <div class="container benefit-grid">
+          <div class="benefit">
+            <span>✦</span>
+            <div>
+              <strong>Beragam Produk</strong>
+              <small>Pilihan kebutuhan cetak</small>
+            </div>
+          </div>
+          <div class="benefit">
+            <span>◈</span>
+            <div>
+              <strong>Konsultasi Pesanan</strong>
+              <small>Diskusikan kebutuhan Anda</small>
+            </div>
+          </div>
+          <div class="benefit">
+            <span>✓</span>
+            <div>
+              <strong>Pesanan Custom</strong>
+              <small>Menyesuaikan permintaan</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog section" id="produk">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">KATALOG PRODUK</span>
+              <h2>Temukan Produk Pilihan</h2>
+              <p>Jelajahi berbagai kebutuhan percetakan dalam satu katalog.</p>
+            </div>
+            <span class="product-count">42 produk</span>
+          </div>
+
+          <div class="category-list" id="categoryFilters">
+            {categories.map((category, index) => (
+              <button
+                class:list={["category-button", { active: index === 0 }]}
+                data-category={category}
+                type="button"
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            {products.map((product, index) => (
+              <article
+                class="product-card"
+                data-name={product.name.toLowerCase()}
+                data-category={product.category}
+              >
+                <div class="product-image">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="product-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div class="product-info">
+                  <span class="product-category">{product.category}</span>
+                  <h3>{product.name}</h3>
+                  <a href="#kontak" class="product-link">
+                    Tanya Produk <span>→</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p class="empty-message" id="emptyMessage" hidden>
+            Produk tidak ditemukan. Coba kata kunci lainnya.
+          </p>
+        </div>
+      </section>
+
+      <section class="contact-section" id="kontak">
+        <div class="container contact-box">
+          <div>
+            <span class="eyebrow">BUTUH BANTUAN?</span>
+            <h2>Punya kebutuhan cetak khusus?</h2>
+            <p>Silakan konsultasikan kebutuhan produk dan pesanan Anda.</p>
+          </div>
+          <a
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary"
+          >
+            Hubungi WhatsApp →
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a href="/" class="brand footer-brand">
+          <span class="brand-mark">P</span>
+          <span>
+            Percetakan<span class="brand-dot">.biz.id</span>
+          </span>
+        </a>
+        <p>Solusi kebutuhan percetakan Anda.</p>
+        <small>© {new Date().getFullYear()} Percetakan.biz.id</small>
+      </div>
+    </footer>
+
+    <nav class="mobile-nav">
+      <a href="#home">
+        <span>⌂</span>Beranda
+      </a>
+      <a href="#produk">
+        <span>▦</span>Kategori
+      </a>
+      <a href="#produk" class="mobile-print">
+        <span>✦</span>WebPrint
+      </a>
+      <a href="#kontak">
+        <span>▤</span>Pesanan
+      </a>
+      <a href="#kontak">
+        <span>♙</span>Login
+      </a>
+    </nav>
+  </body>
+</html>
+
+<script>
+  const filterButtons = document.querySelectorAll(".category-button");
+  const productCards = document.querySelectorAll(".product-card");
+  const searchInput = document.querySelector("#productSearch");
+  const emptyMessage = document.querySelector("#emptyMessage");
+
+  let activeCategory = "Semua";
+
+  function filterProducts() {
+    const keyword = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    productCards.forEach((card) => {
+      const category = card.getAttribute("data-category");
+      const name = card.getAttribute("data-name");
+
+      const matchesCategory =
+        activeCategory === "Semua" || category === activeCategory;
+      const matchesSearch = name.includes(keyword);
+
+      const visible = matchesCategory && matchesSearch;
+      card.hidden = !visible;
+
+      if (visible) visibleCount++;
+    });
+
+    emptyMessage.hidden = visibleCount !== 0;
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+
+      filterButtons.forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+
+      filterProducts();
+    });
+  });
+
+  searchInput.addEventListener("input", filterProducts);
+</script>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  :global(body) {
+    margin: 0;
+    color: #172b4d;
+    background: #fff;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+  :global(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :global(button),
+  :global(input) {
+    font: inherit;
+  }
+  .container {
+    width: min(1160px, calc(100% - 40px));
+    margin: auto;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #edf0f5;
+    backdrop-filter: blur(12px);
+  }
+  .nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 850;
+    color: #142b55;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #142b55;
+    color: white;
+  }
+  .brand-dot {
+    color: #f97316;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 650;
+    color: #53627a;
+  }
+  .desktop-nav a:hover {
+    color: #f97316;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .social-link {
+    color: #142b55;
+  }
+  .whatsapp {
+    background: #eaf7ef;
+    color: #167b45;
+    padding: 11px 16px;
+    border-radius: 10px;
+  }
+
+  .hero {
+    overflow: hidden;
+    background: linear-gradient(115deg, #f1f6ff, #fff 68%);
+    padding: 75px 0 85px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+  }
+  .eyebrow {
+    display: inline-block;
+    color: #f97316;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+  }
+  .hero h1 {
+    margin: 18px 0;
+    color: #142b55;
+    font-size: clamp(42px, 5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+  }
+  .hero h1 span {
+    color: #f97316;
+  }
+  .hero-content > p {
+    max-width: 510px;
+    color: #63718a;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 750;
+  }
+  .btn-primary {
+    background: #f97316;
+    color: white;
+    box-shadow: 0 7px 18px #f9731630;
+  }
+  .btn-secondary {
+    border: 1px solid #dce3ee;
+    background: white;
+    color: #142b55;
+  }
+  .hero-note {
+    margin-top: 25px;
+    color: #738097;
+    font-size: 12px;
+  }
+  .note-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #24aa68;
+  }
+
+  .hero-visual {
+    position: relative;
+    min-width: 0;
+  }
+  .hero-art {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #142b55;
+    box-shadow: 0 25px 55px #142b5526;
+    display: grid;
+    place-items: center;
+  }
+  .art-circle {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 35px #ffffff08,
+      0 0 0 70px #ffffff06;
+  }
+  .art-center {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #fff;
+    color: #142b55;
+    box-shadow: 0 15px 35px #0003;
+    text-align: center;
+  }
+  .art-center span {
+    color: #f97316;
+    font-size: 30px;
+  }
+  .art-center strong {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+  .art-center small {
+    margin-top: 6px;
+    color: #8490a5;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  .paper {
+    position: absolute;
+    padding: 14px 22px;
+    background: #fff;
+    color: #142b55;
+    font-weight: 900;
+    box-shadow: 0 10px 25px #0002;
+  }
+  .paper-one {
+    top: 48px;
+    left: 35px;
+    transform: rotate(-12deg);
+  }
+  .paper-two {
+    right: 35px;
+    bottom: 58px;
+    color: #f97316;
+    transform: rotate(10deg);
+  }
+  .art-caption {
+    position: absolute;
+    bottom: 22px;
+    color: #ffffff8c;
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+  .floating-tag {
+    position: absolute;
+    right: -12px;
+    top: 25px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: white;
+    color: #142b55;
+    box-shadow: 0 8px 25px #142b551c;
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+  .search-section {
+    position: relative;
+    z-index: 2;
+    margin-top: -28px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 25px;
+    border: 1px solid #edf0f5;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 12px 35px #142b5510;
+  }
+  .search-box > div {
+    min-width: 220px;
+  }
+  .search-box strong,
+  .search-box small {
+    display: block;
+  }
+  .search-box strong {
+    font-size: 14px;
+  }
+  .search-box small {
+    margin-top: 5px;
+    color: #8993a5;
+    font-size: 11px;
+  }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    outline: none;
+  }
+  .search-box input:focus {
+    border-color: #3d75cb;
+  }
+  .search-button {
+    padding: 14px 19px;
+    border-radius: 10px;
+    background: #142b55;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .benefits {
+    padding: 35px 0;
+    border-bottom: 1px solid #f0f2f6;
+  }
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .benefit > span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eff4ff;
+    color: #3268b8;
+    font-size: 20px;
+  }
+  .benefit strong,
+  .benefit small {
+    display: block;
+  }
+  .benefit strong {
+    font-size: 13px;
+  }
+  .benefit small {
+    margin-top: 4px;
+    color: #8993a5;
+    font-size: 11px;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+  }
+  .section-heading h2,
+  .contact-box h2 {
+    margin: 10px 0;
+    color: #142b55;
+    font-size: clamp(27px, 3vw, 36px);
+    letter-spacing: -1px;
+  }
+  .section-heading p,
+  .contact-box p {
+    margin: 0;
+    color: #78859a;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .product-count {
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: #fff3e9;
+    color: #d85e0b;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  .category-list {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 30px 0 25px;
+  }
+  .category-button {
+    padding: 10px 17px;
+    border: 1px solid #e7ebf1;
+    border-radius: 30px;
+    background: white;
+    color: #66738a;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .category-button.active,
+  .category-button:hover {
+    border-color: #142b55;
+    background: #142b55;
+    color: white;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .product-card {
+    overflow: hidden;
+    border: 1px solid #edf0f5;
+    border-radius: 15px;
+    background: white;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #142b5510;
+  }
+  .product-card[hidden] {
+    display: none;
+  }
+
+/* PRODUCT CARD - REFINED DESIGN */
+.product-card {
+  overflow: hidden;
+  border: 1px solid #e9edf4;
+  border-radius: 16px;
+  background: #fff;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(20, 43, 85, .10);
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.25;
+  background: #f3f6fb;
+}
+
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product-category {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #fff2e8;
+  color: #e96b17;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.product-info h3 {
+  margin: 12px 0 16px;
+  color: #142b55;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.product-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f5;
+  color: #31588d;
+  font-size: 12px;
+  font-weight: 700;
+}
+  .product-link {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 11px;
+    border-top: 1px solid #f0f2f6;
+    color: #49668e;
+    font-size: 11px;
+    font-weight: 750;
+  }
+  .empty-message {
+    padding: 35px;
+    color: #78859a;
+    text-align: center;
+  }
+
+  .contact-section {
+    padding: 15px 0 75px;
+  }
+  .contact-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 35px 40px;
+    border-radius: 20px;
+    background: #f0f5ff;
+  }
+  .contact-box h2 {
+    font-size: 27px;
+  }
+  .footer {
+    padding: 28px 0;
+    border-top: 1px solid #edf0f5;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .footer-inner p,
+  .footer-inner small {
+    color: #8490a2;
+    font-size: 11px;
+  }
+  .footer-brand {
+    font-size: 16px;
+  }
+  .footer-brand .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 850px) {
+    .desktop-nav {
+      gap: 15px;
+    }
+    .hero-grid {
+      gap: 25px;
+    }
+    .hero-art {
+      min-height: 290px;
+    }
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .search-box {
+      flex-wrap: wrap;
+    }
+    .search-box > div {
+      flex: 1;
+    }
+    .search-box input {
+      flex-basis: 65%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      width: min(100% - 30px, 480px);
+    }
+    .nav {
+      min-height: 64px;
+    }
+    .brand {
+      font-size: 17px;
+    }
+    .brand-mark {
+      width: 33px;
+      height: 33px;
+    }
+    .desktop-nav,
+    .social-link {
+      display: none;
+    }
+    .header-actions {
+      margin-left: auto;
+    }
+    .whatsapp {
+      padding: 9px 11px;
+      font-size: 11px;
+    }
+    .hero {
+      padding: 45px 0 60px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    .hero h1 {
+      font-size: 43px;
+      letter-spacing: -1.8px;
+    }
+    .hero-content > p {
+      font-size: 14px;
+    }
+    .hero-art {
+      min-height: 255px;
+      border-radius: 22px;
+    }
+    .art-circle {
+      width: 220px;
+      height: 220px;
+    }
+    .art-center {
+      width: 145px;
+      height: 145px;
+    }
+    .art-center strong {
+      font-size: 17px;
+    }
+    .paper-one {
+      left: 15px;
+      top: 35px;
+    }
+    .paper-two {
+      right: 15px;
+      bottom: 45px;
+    }
+    .floating-tag {
+      right: -4px;
+      top: 10px;
+      font-size: 10px;
+    }
+    .search-section {
+      margin-top: -22px;
+    }
+    .search-box {
+      padding: 17px;
+      gap: 11px;
+    }
+    .search-box > div {
+      min-width: 100%;
+    }
+    .search-box input {
+      flex: 1;
+      width: 100%;
+      font-size: 12px;
+    }
+    .search-button {
+      padding: 13px;
+      font-size: 11px;
+    }
+    .benefit-grid {
+      grid-template-columns: 1fr;
+      gap: 17px;
+    }
+    .benefit > span {
+      width: 37px;
+      height: 37px;
+    }
+    .section {
+      padding: 55px 0;
+    }
+    .section-heading {
+      align-items: start;
+    }
+    .section-heading h2 {
+      font-size: 26px;
+    }
+    .section-heading p {
+      font-size: 12px;
+    }
+    .product-count {
+      font-size: 10px;
+    }
+    .category-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .category-button {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+    }
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .product-info {
+      padding: 11px;
+    }
+    .product-info h3 {
+      font-size: 12px;
+    }
+    .contact-box {
+      align-items: start;
+      flex-direction: column;
+      padding: 25px 22px;
+    }
+    .contact-box h2 {
+      font-size: 23px;
+    }
+    .footer-inner {
+      align-items: start;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-nav {
+      position: fixed;
+      z-index: 30;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      min-height: 65px;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e9edf3;
+      background: #ffffffed;
+      backdrop-filter: blur(12px);
+    }
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #718098;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .mobile-nav a span {
+      font-size: 19px;
+    }
+    .mobile-nav .mobile-print {
+      position: relative;
+      top: -12px;
+      color: #f97316;
+    }
+    .mobile-print span {
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      border: 4px solid white;
+      border-radius: 50%;
+      background: #142b55;
+      color: white;
+      box-shadow: 0 4px 14px #142b5540;
+      font-size: 21px;
+    }
+    :global(body) {
+      padding-bottom: 75px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+    .product-card {
+      transition: none;
+    }
+  }
+</style>
